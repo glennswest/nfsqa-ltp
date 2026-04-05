@@ -1,0 +1,15 @@
+Source: nfsqa-ltp
+Section: misc
+Priority: optional
+Maintainer: NextNFS QA <nfsqa@localhost>
+Build-Depends: debhelper (>= 13), gcc, make, automake, autoconf, libc6-dev,
+ libacl1-dev, libcap-dev, libaio-dev, git, pkg-config, m4
+Standards-Version: 4.6.0
+
+Package: nfsqa-ltp
+Architecture: any
+Depends: nfs-common, ${shlibs:Depends}, ${misc:Depends}
+Description: Linux Test Project NFS test subset
+ NFS-specific tests from the Linux Test Project: byte-range lock
+ testing (multi-process and multi-client), fsx random I/O torture
+ test, and NFS stress tests.

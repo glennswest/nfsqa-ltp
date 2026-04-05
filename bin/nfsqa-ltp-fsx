@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+FSX_BIN=$(find /opt/nfsqa/ltp/fsx-linux -name "fsx-linux" -type f 2>/dev/null | head -1)
+if [ -z "$FSX_BIN" ]; then
+    echo "ERROR: fsx-linux binary not found"
+    exit 1
+fi
+exec "$FSX_BIN" "$@"

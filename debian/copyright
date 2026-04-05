@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: ltp
+Source: https://github.com/linux-test-project/ltp
+
+Files: *
+Copyright: 2001-2024 Linux Test Project contributors
+License: GPL-2.0

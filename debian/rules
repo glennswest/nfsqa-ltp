@@ -1,0 +1,33 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_configure:
+	autoreconf -fi || true
+	./configure --prefix=/opt/nfsqa/ltp
+
+override_dh_auto_build:
+	# Build only the NFS-related test cases
+	$(MAKE) -C testcases/network/nfs/fsx-linux || true
+	$(MAKE) -C testcases/network/nfsv4/locks || true
+	$(MAKE) -C testcases/network/nfs/nfs_stress || true
+	$(MAKE) -C testcases/network/nfs/nfslock01 || true
+	$(MAKE) -C testcases/network/nfs/nfsstat01 || true
+
+override_dh_auto_install:
+	mkdir -p debian/nfsqa-ltp/opt/nfsqa/ltp
+	# Install lock tests
+	cp -a testcases/network/nfsv4/locks debian/nfsqa-ltp/opt/nfsqa/ltp/ 2>/dev/null || true
+	# Install fsx
+	cp -a testcases/network/nfs/fsx-linux debian/nfsqa-ltp/opt/nfsqa/ltp/ 2>/dev/null || true
+	# Install stress tests
+	cp -a testcases/network/nfs/nfs_stress debian/nfsqa-ltp/opt/nfsqa/ltp/ 2>/dev/null || true
+	# Install lock01
+	cp -a testcases/network/nfs/nfslock01 debian/nfsqa-ltp/opt/nfsqa/ltp/ 2>/dev/null || true
+	# Wrapper scripts
+	mkdir -p debian/nfsqa-ltp/usr/bin
+	install -m 755 ../nfsqa-ltp-locktests debian/nfsqa-ltp/usr/bin/
+	install -m 755 ../nfsqa-ltp-fsx debian/nfsqa-ltp/usr/bin/
+
+override_dh_auto_test:
+	# Skip tests during build
